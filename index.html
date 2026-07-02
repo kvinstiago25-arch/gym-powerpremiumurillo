@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerGym - Entrena a tu Ritmo</title>
+    <style>
+        /* ==========================================================================
+           ESTILOS GENERALES Y COLORES (Estilo SmartFit: Negro, Amarillo, Blanco)
+           ========================================================================== */
+        :root {
+            --primary-color: #ffcc00; /* Amarillo vibrante de alta energía */
+            --bg-dark: #111111;      /* Fondo principal oscuro */
+            --bg-card: #1a1a1a;      /* Fondo de las tarjetas de planes */
+            --text-light: #ffffff;   /* Texto principal blanco */
+            --text-gray: #aaaaaa;    /* Texto secundario gris */
+            --border-color: #333333; /* Bordes elegantes */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           HEADER / BARRA DE NAVEGACIÓN
+           ========================================================================== */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 3px solid var(--primary-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ==========================================================================
+           HERO SECTION / PORTADA PRINCIPAL
+           ========================================================================== */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(17, 17, 17, 0.8), rgba(17, 17, 17, 0.95)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn-main {
+            background-color: var(--primary-color);
+            color: #000000;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            background-color: #e5b800;
+        }
+
+        /* ==========================================================================
+           SECCIÓN DE PLANES (ESTILO SMARTFIT)
+           ========================================================================== */
+        .plans-section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .plans-section h2 {
+            font-size: 32px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .plans-section h2 span {
+            color: var(--primary-color);
+        }
+
+        .plans-container {
+            text-align: center;
+        }
+
+        /* Tarjeta de Plan */
+        .plan-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 340px;
+            display: inline-block;
+            vertical-align: top;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 15px;
+        }
+
+        /* Plan Destacado / Especial */
+        .plan-card.featured {
+            border: 2px solid var(--primary-color);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 4px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 20px;
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .plan-card.featured .plan-name {
+            color: var(--primary-color);
+        }
+
+        .plan-price {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 400;
+        }
+
+        /* Beneficios */
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .plan-features li::before {
+            content: "✔️";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Beneficio no incluido */
+        .plan-features li.disabled {
+            color: #555555;
+        }
+
+        .plan-features li.disabled::before {
+            content: "✘";
+            color: #555555;
+        }
+
+        .btn-plan {
+            display: block;
+            width: 100%;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .plan-card.featured .btn-plan {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        .btn-plan:hover {
+            background-color: var(--text-light);
+            color: #000;
+        }
+
+        .plan-card.featured .btn-plan:hover {
+            background-color: #ffffff;
+            border-color: #ffffff;
+            color: #000;
+        }
+
+        /* ==========================================================================
+           FOOTER / PIE DE PÁGINA (Sello de Marca Personal)
+           ========================================================================== */
+        footer {
+            background-color: #000000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .author-tag {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+        }
+
+        .author-tag span {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Power<span>Gym</span></div>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#">Planes</a>
+            <a href="#">Sedes</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Entrena a tu <span>máximo nivel</span></h1>
+        <p>Gimnasios con alta tecnología, entrenadores profesionales y zonas VIP sin contratos complicados. ¡Inicia hoy!</p>
+        <button class="btn-main" onclick="alert('¡Excelente! Estás a un paso de iniciar tu cambio.')">Inscríbete Ahora</button>
+    </section>
+
+    <section class="plans-section">
+        <h2>Nuestros <span>Planes</span></h2>
+        
+        <div class="plans-container">
+            
+            <div class="plan-card">
+                <div class="plan-name">Plan Smart</div>
+                <div class="plan-price">$79.900 <span>/ mes</span></div>
+                <ul class="plan-features">
+                    <li>Acceso ilimitado a la sede elegida</li>
+                    <li>Área de musculación y cardio</li>
+                    <li>Entrenadores certificados en sala</li>
+                    <li class="disabled">Acceso a otras sedes del país</li>
+                    <li class="disabled">Sillones de masaje terapéutico</li>
+                    <li class="disabled">Invitar a un amigo al gimnasio</li>
+                </ul>
+                <button class="btn-plan" onclick="alert('Elegiste el Plan Smart. ¡Nos vemos en el gimnasio!')">Seleccionar</button>
+            </div>
+
+            <div class="plan-card featured">
+                <div class="plan-badge">El más elegido</div>
+                <div class="plan-name">Plan Black</div>
+                <div class="plan-price">$99.900 <span>/ mes</span></div>
+                <ul class="plan-features">
+                    <li>Acceso ilimitado a TODAS las sedes</li>
+                    <li>Área de musculación y cardio</li>
+                    <li>Entrenadores certificados en sala</li>
+                    <li>Acceso a clases grupales exclusivas</li>
+                    <li>Sillones de masaje terapéutico</li>
+                    <li>Puedes invitar a un amigo gratis</li>
+                </ul>
+                <button class="btn-plan" onclick="alert('¡Espectacular! Elegiste el Plan Black VIP.')">Seleccionar Black</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 PowerGym Colombia. Todos los derechos reservados.</p>
+        <div class="author-tag">
+            Diseñado y Desarrollado por <span>Santiago Bernal</span>
+        </div>
+    </footer>
+
+</body>
+</html>
